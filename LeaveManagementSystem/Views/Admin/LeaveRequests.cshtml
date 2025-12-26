@@ -1,0 +1,50 @@
+﻿@model IEnumerable<LeaveManagementSystem.Models.LeaveModel>
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-secondary"><i class="bi bi-clock-history"></i> Leave Approval Queue</h2>
+
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-bordered align-middle">
+            <thead class="bg-light">
+                <tr class="text-uppercase small fw-bold">
+                    <th>Employee Name</th>
+                    <th>Leave Category</th>
+                    <th>Timeline</th>
+                    <th>Status</th>
+                    <th class="text-center">Decision</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    string rowColor = item.Status == "Pending" ? "border-start border-warning border-4" : "";
+                    <tr class="@rowColor">
+                        <td><strong>@item.Employee?.Name</strong></td>
+                        <td>@item.LeaveType</td>
+                        <td>@item.StartDate.ToShortDateString() to @item.EndDate.ToShortDateString()</td>
+                        <td>
+                            @{
+                                var badge = item.Status == "Pending" ? "bg-warning text-dark" :
+                                item.Status == "Approved" ? "bg-success" : "bg-danger";
+                            }
+                            <span class="badge @badge px-3 py-2">@item.Status</span>
+                        </td>
+                        <td class="text-center">
+                            @if (item.Status == "Pending")
+                            {
+                                <div class="btn-group">
+                                    <a asp-action="ApproveReject" asp-route-id="@item.LeaveId" asp-route-status="Approved" class="btn btn-success btn-sm">Approve</a>
+                                    <a asp-action="ApproveReject" asp-route-id="@item.LeaveId" asp-route-status="Rejected" class="btn btn-danger btn-sm">Reject</a>
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Processed</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,84 @@
+﻿@model LeaveManagementSystem.Models.EmployeeModel
+
+@{
+    ViewData["Title"] = "Account Settings";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="d-flex align-items-center mb-4">
+                <div class="bg-info rounded-circle d-flex align-items-center justify-content-center text-white shadow" style="width: 70px; height: 70px; font-size: 2rem;">
+                    @Model.Name.Substring(0, 1).ToUpper()
+                </div>
+                <div class="ms-3">
+                    <h2 class="mb-0 fw-bold text-dark">@Model.Name</h2>
+                    <p class="text-muted mb-0">Employee ID: #@Model.EmployeeId | @Model.Email</p>
+                </div>
+            </div>
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success border-0 shadow-sm alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i> @ViewBag.Message
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form asp-action="MyProfile" method="post">
+                        <div class="row">
+                            <div class="col-md-12 mb-4">
+                                <h5 class="text-secondary border-bottom pb-2 mb-3">System Information <small class="text-muted" style="font-size: 0.7rem;">(Non-Editable)</small></h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label small fw-bold text-uppercase">Full Name</label>
+                                        <input asp-for="Name" class="form-control bg-light border-0" readonly />
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label small fw-bold text-uppercase">CNIC Number</label>
+                                        <input asp-for="CNIC" class="form-control bg-light border-0" readonly />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <h5 class="text-info border-bottom border-info pb-2 mb-3">Personal & Career Details</h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label small fw-bold text-uppercase">Department</label>
+                                        <input asp-for="Department" class="form-control border-info shadow-sm" placeholder="Enter Department" />
+                                        <span asp-validation-for="Department" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label small fw-bold text-uppercase">Designation</label>
+                                        <input asp-for="Designation" class="form-control border-info shadow-sm" placeholder="Enter Designation" />
+                                        <span asp-validation-for="Designation" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-top d-flex justify-content-end">
+                            <button type="reset" class="btn btn-light me-2 px-4">Discard Changes</button>
+                            <button type="submit" class="btn btn-info text-white px-4 fw-bold shadow-sm">
+                                <i class="bi bi-save"></i> UPDATE PROFILE
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <small class="text-muted italic">Note: To change your Name or CNIC, please contact the HR Administration department.</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

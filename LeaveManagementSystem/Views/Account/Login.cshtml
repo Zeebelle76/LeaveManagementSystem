@@ -1,0 +1,31 @@
+﻿@model LeaveManagementSystem.Models.LoginViewModel
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-dark text-info text-center py-4">
+                    <h3 class="fw-bold m-0">TECHNOVA <span class="text-white">PORTAL</span></h3>
+                    <small class="text-muted">Enter credentials to access your workspace</small>
+                </div>
+                <div class="card-body p-5">
+                    <form asp-action="Login" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="Email" class="form-control" placeholder="name@example.com" />
+                            <label>Email Address</label>
+                        </div>
+                        <div class="form-floating mb-4">
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Password" />
+                            <label>Password</label>
+                        </div>
+                        <button type="submit" class="btn btn-info w-100 py-3 fw-bold shadow-sm">AUTHENTICATE</button>
+                    </form>
+                </div>
+                <div class="card-footer bg-light text-center py-3">
+                    <span class="text-muted small">&copy; 2025 TechNova Solutions</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

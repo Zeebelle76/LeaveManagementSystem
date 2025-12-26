@@ -1,0 +1,50 @@
+﻿@model IEnumerable<LeaveManagementSystem.Models.EmployeeModel>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="border-start border-info border-5 ps-3">Staff Directory</h2>
+        <a asp-action="CreateEmployee" class="btn btn-dark shadow-sm">+ Onboard New Staff</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Corporate Email</th>
+                        <th>Role / Designation</th>
+                        <th>Current Status</th>
+                        <th class="text-center">Operations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@item.Name</td>
+                            <td>@item.Email</td>
+                            <td><span class="badge bg-secondary">@item.Designation</span></td>
+                            <td>
+                                @if (item.IsActive)
+                                {
+                                    <span class="text-success">● Active</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">○ Suspended</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <a asp-action="ToggleStatus" asp-route-id="@item.EmployeeId"
+                                   class="btn btn-sm @(item.IsActive ? "btn-outline-danger" : "btn-outline-success") px-3">
+                                    @(item.IsActive ? "Deactivate" : "Re-Activate")
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

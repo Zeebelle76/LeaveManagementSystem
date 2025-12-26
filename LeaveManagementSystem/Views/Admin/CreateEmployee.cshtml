@@ -1,0 +1,85 @@
+﻿@model LeaveManagementSystem.Models.EmployeeModel
+
+@{
+    ViewData["Title"] = "Onboard Staff";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg overflow-hidden">
+                <div class="card-header bg-dark py-3">
+                    <h3 class="text-info m-0 fw-bold text-center">
+                        <i class="bi bi-person-plus-fill"></i> TECHNOVA STAFF ONBOARDING
+                    </h3>
+                </div>
+
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <p class="text-muted text-center mb-4">Register a new team member to the Leave Management System.</p>
+
+                    <form asp-action="CreateEmployee" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-uppercase">Full Legal Name</label>
+                                    <input asp-for="Name" class="form-control border-info rounded-pill px-3" placeholder="e.g. John Doe" required />
+                                    <span asp-validation-for="Name" class="text-danger small"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-uppercase">CNIC / ID Number</label>
+                                    <input asp-for="CNIC" class="form-control border-info rounded-pill px-3" placeholder="00000-0000000-0" required />
+                                    <span asp-validation-for="CNIC" class="text-danger small"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-uppercase">Corporate Email</label>
+                                    <input asp-for="Email" type="email" class="form-control border-info rounded-pill px-3" placeholder="name@technova.com" required />
+                                    <span asp-validation-for="Email" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-uppercase">Initial Password</label>
+                                    <input name="Password" type="password" class="form-control border-info rounded-pill px-3" placeholder="Min 6 characters" required />
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-uppercase">Department</label>
+                                    <select asp-for="Department" class="form-select border-info rounded-pill px-3">
+                                        <option value="">-- Select Department --</option>
+                                        <option value="IT">IT Department</option>
+                                        <option value="HR">Human Resources</option>
+                                        <option value="Finance">Finance</option>
+                                        <option value="Marketing">Marketing</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-uppercase">Designation / Role</label>
+                                    <input asp-for="Designation" class="form-control border-info rounded-pill px-3" placeholder="e.g. Senior Dev" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-info btn-lg text-white fw-bold rounded-pill shadow">
+                                <i class="bi bi-check-circle"></i> FINALIZE REGISTRATION
+                            </button>
+                            <a asp-action="EmployeeList" class="btn btn-link btn-sm text-muted mt-2">Back to Directory</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
